@@ -21,7 +21,7 @@ You are helping a developer implement a new feature. Follow a systematic approac
 
 **Goal**: Understand what needs to be built
 
-Initial request: $ARGUMENTS
+Initial request: Read from the user's message (Claude Code: `$ARGUMENTS`; Cursor: text after the command trigger).
 
 **Actions**:
 1. Create todo list with all phases
