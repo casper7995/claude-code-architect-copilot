@@ -1,0 +1,17 @@
+# Claude Code project files
+# Add these to your project's .gitignore
+
+# Claude auto-memory and project config (personal, not shared)
+.claude/memory/
+.claude/settings.local.json
+
+# Session transcripts
+.claude/transcripts/
+
+# Plan files (optional — you may want to track these)
+# .claude/plans/
+
+# Environment and secrets
+.env
+.env.*
+secrets/

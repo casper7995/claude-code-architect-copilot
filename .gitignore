@@ -1,27 +1,5 @@
-# Memory Bank (user-specific, not for distribution)
-memory-bank/
-
-# Data files (user-specific databases)
-data/
-
-# CLAUDE.md files (personal user instructions)
-CLAUDE_MD*.md
-*CLAUDE.md
-!reference/claude-reference/CLAUDE.md
-PLUGIN_INSTALLATION_GUIDE.md
-
-# Cline configuration files (personal)
-.clinerules-*
-
-# Personal Claude directory
+# Claude Code project files (personal)
 .claude/
-
-# Reference directory (synced from ~/.claude, safe to commit)
-# reference/claude-reference/
-
-# Temporary/development scripts
-install.sh
-sync-claude-reference.sh
 
 # macOS
 .DS_Store

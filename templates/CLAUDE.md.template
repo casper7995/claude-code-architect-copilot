@@ -1,0 +1,61 @@
+# CLAUDE.md — [Project Name]
+
+<!-- This file tells Claude Code about your project. Place it at the root of your repository. -->
+<!-- For personal (cross-project) preferences, use ~/.claude/CLAUDE.md instead. -->
+
+## Project Overview
+
+<!-- What does this project do? 1-3 sentences. -->
+
+## Tech Stack
+
+<!-- List the key technologies, frameworks, and tools. -->
+<!-- Example: Python 3.12, FastAPI, PostgreSQL, React, TypeScript -->
+
+## Architecture
+
+<!-- Briefly describe how the system is organized. -->
+<!-- Key directories, entry points, data flow. -->
+
+## Development Setup
+
+```bash
+# How to install dependencies
+# How to run the dev server
+# How to run tests
+```
+
+## Code Conventions
+
+<!-- What patterns should Claude follow? -->
+<!-- Examples: -->
+<!-- - Use absolute imports, not relative -->
+<!-- - All API endpoints go in routes/ -->
+<!-- - Tests mirror source structure in tests/ -->
+<!-- - Use Pydantic models for all request/response schemas -->
+
+## Testing
+
+<!-- How to run tests, what framework, any special setup. -->
+
+```bash
+# Run all tests
+# Run a specific test file
+# Run with coverage
+```
+
+## Common Tasks
+
+<!-- Frequent operations Claude should know about. -->
+<!-- Example: -->
+<!-- - To add a new API endpoint: create route in routes/, add schema in schemas/, add test -->
+<!-- - To run migrations: alembic upgrade head -->
+<!-- - To deploy: push to main triggers CI/CD -->
+
+## Things to Avoid
+
+<!-- Anti-patterns, deprecated approaches, or footguns. -->
+<!-- Example: -->
+<!-- - Never import from internal/ outside of core/ -->
+<!-- - Don't use raw SQL — always use the ORM -->
+<!-- - Don't modify migration files after they've been applied -->
