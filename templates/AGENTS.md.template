@@ -1,0 +1,36 @@
+# AGENTS.md — [Project Name]
+
+<!-- Project memory for Cursor, Codex, and other agents that read AGENTS.md at the repo root. -->
+<!-- For Claude Code, you can use CLAUDE.md instead (see templates/CLAUDE.md.template). -->
+
+## Project Overview
+
+<!-- What does this project do? 1-3 sentences. -->
+
+## Tech Stack
+
+<!-- Key technologies, frameworks, and tools. -->
+
+## Architecture
+
+<!-- Key directories, entry points, data flow. -->
+
+## Development Setup
+
+```bash
+# Install dependencies
+# Run dev server
+# Run tests
+```
+
+## Code Conventions
+
+<!-- Patterns the agent should follow. -->
+
+## Testing
+
+<!-- How to run tests and what to verify before committing. -->
+
+## Deployment
+
+<!-- How this project is deployed, if applicable. -->

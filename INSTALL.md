@@ -1,153 +1,160 @@
 # Installation Guide
 
+Choose your agent below. You can install on one platform or sync the same kit across Claude Code, Cursor, and Codex.
+
 ## Prerequisites
 
-- **Claude Code** CLI installed and configured
-- **jq** — used by hook scripts to parse JSON (`brew install jq` on macOS)
-- **gh** — GitHub CLI, needed for `/fix-ci`, `/loop-on-ci`, `/weekly-review` (`brew install gh`)
+- **Claude Code**, **Cursor**, or **Codex** CLI installed
+- **gh** — GitHub CLI for `/fix-ci`, `/loop-on-ci`, `/weekly-review` (`brew install gh`)
 
-Optional (hooks skip gracefully if not installed):
-- **ruff** — Python formatter/linter (`pip install ruff`)
-- **prettier** — JS/TS formatter (`npm install -g prettier`)
+Claude Code hooks additionally need:
+- **jq** (`brew install jq`)
+- Optional: **ruff**, **prettier** (hooks skip gracefully if missing)
 
-## Step 1: Clone the Repository
+## Step 1: Clone
 
 ```bash
-git clone https://github.com/casper7995/claude-code-architect-copilot.git
-cd claude-code-architect-copilot
+git clone https://github.com/casper7995/ai-agent-solution-architect.git
+cd ai-agent-solution-architect
 ```
 
-## Step 2: Create Directories
+---
 
-If you haven't used Claude Code customizations before:
+## Claude Code
+
+### Directories
 
 ```bash
 mkdir -p ~/.claude/commands ~/.claude/skills ~/.claude/hooks
 ```
 
-## Step 3: Copy Commands
+### Install
 
 ```bash
 cp commands/*.md ~/.claude/commands/
-```
-
-Verify: Run Claude Code and type `/feature-dev` — it should appear in autocomplete.
-
-## Step 4: Copy Skills
-
-```bash
 cp -r skills/* ~/.claude/skills/
-```
-
-Skills are invoked automatically by Claude Code when relevant tasks are detected.
-
-## Step 5: Copy Hooks
-
-```bash
 cp hooks/*.sh ~/.claude/hooks/
 chmod +x ~/.claude/hooks/*.sh
 ```
 
-## Step 6: Configure Hooks in settings.json
+### Hooks
 
-Hooks need to be registered in `~/.claude/settings.json`. You have two options:
+Merge `templates/settings.example.json` into `~/.claude/settings.json`, or copy it if you do not have one yet.
 
-### Option A: Start from the template
-
-If you don't have a `settings.json` yet:
-
-```bash
-cp templates/settings.example.json ~/.claude/settings.json
-```
-
-### Option B: Merge into existing settings
-
-If you already have a `settings.json`, add the hooks configuration from `templates/settings.example.json` into your existing file. The key sections to merge are:
-
-```json
-{
-  "hooks": {
-    "SessionStart": [...],
-    "PostToolUse": [...],
-    "PreToolUse": [...]
-  }
-}
-```
-
-## Step 7: Set Up Project CLAUDE.md (Optional)
-
-For each project you work on, create a CLAUDE.md at the project root:
+### Project memory
 
 ```bash
 cp templates/CLAUDE.md.template /path/to/your/project/CLAUDE.md
 ```
 
-Then fill in the sections with your project's specifics.
+### Verify
 
-## Step 8: Update .gitignore (Optional)
+Start Claude Code and confirm `/feature-dev` and `/deslop` appear in autocomplete.
 
-Add Claude Code entries to your project's `.gitignore`:
+---
+
+## Cursor
+
+### Directories
+
+```bash
+mkdir -p ~/.cursor/commands ~/.cursor/skills
+```
+
+### Install
+
+```bash
+cp commands/*.md ~/.cursor/commands/
+cp -r skills/* ~/.cursor/skills/
+```
+
+Commands appear as slash commands in Cursor chat. Skills are available under Settings → Rules, Skills, Subagents → User.
+
+### Project memory
+
+```bash
+cp templates/AGENTS.md.template /path/to/your/project/AGENTS.md
+```
+
+Optional: add rules from templates into `.cursor/rules/` for project-specific guidance.
+
+### Hooks
+
+Cursor supports hooks via `~/.cursor/hooks.json`. The shell scripts in `hooks/` are written for Claude Code's hook format; adapt matchers if you wire them into Cursor.
+
+### Verify
+
+Open Cursor, type `/feature-dev` in chat, and confirm the command is recognized.
+
+---
+
+## Codex
+
+Codex uses **skills** rather than separate slash-command files. Install skill folders and invoke workflows by name or natural language.
+
+### Directories
+
+```bash
+mkdir -p ~/.codex/skills
+```
+
+### Install skills
+
+```bash
+cp -r skills/* ~/.codex/skills/
+```
+
+### Commands as skills
+
+Codex does not use `~/.codex/commands/`. Copy command workflows into skills if you want them discoverable:
+
+```bash
+for f in commands/*.md; do
+  name=$(basename "$f" .md)
+  mkdir -p ~/.codex/skills/"$name"
+  cp "$f" ~/.codex/skills/"$name"/SKILL.md
+done
+```
+
+Adjust frontmatter per [Codex skills docs](https://developers.openai.com/codex) if needed.
+
+### Project memory
+
+```bash
+cp templates/AGENTS.md.template /path/to/your/project/AGENTS.md
+```
+
+### Verify
+
+Run `codex` and ask for a task that matches `agent-team-orchestration` or `/deslop`-style cleanup.
+
+---
+
+## Optional (all platforms)
+
+Add agent-local ignore patterns to project `.gitignore`:
 
 ```bash
 cat templates/gitignore.claude >> /path/to/your/project/.gitignore
 ```
 
-## Verification
-
-### Commands
-```bash
-# Start Claude Code in any project directory
-claude
-
-# Type /feature-dev — should appear in autocomplete
-# Type /deslop — should appear in autocomplete
-# Type /fix-ci — should appear in autocomplete
-```
-
-### Hooks
-```bash
-# Edit any .py file in Claude Code — auto-format should trigger
-# (Check that ruff is installed: command -v ruff)
-
-# Try to commit — pre-commit check should run
-# (Only blocks if staged .py files import untracked modules)
-```
-
-### Skills
-Skills are invoked automatically by Claude Code when relevant. To test:
-- Ask Claude Code to help with a task that has 3+ independent parts — `agent-team-orchestration` should activate
-- Ask about Claude API usage — `claude-api-specialist` should activate
-
-## Uninstalling
-
-To remove everything:
+## Uninstalling (Claude Code example)
 
 ```bash
-# Remove commands
 rm ~/.claude/commands/{feature-dev,deslop,fix-ci,loop-on-ci,fix-merge-conflicts,copilot-mode-start,copilot-mode-end,weekly-review}.md
-
-# Remove skills
 rm -r ~/.claude/skills/agent-team-orchestration ~/.claude/skills/claude-api-specialist
-
-# Remove hooks
 rm ~/.claude/hooks/{auto-format,capture-session,pre-commit-check,post-plan-sync}.sh
-
-# Remove hook config from ~/.claude/settings.json (manual edit)
 ```
+
+Remove equivalent paths under `~/.cursor/` or `~/.codex/` if you installed there.
 
 ## Troubleshooting
 
-### Commands don't appear in autocomplete
-- Verify files are in `~/.claude/commands/` (not a subdirectory)
+### Commands do not appear
+- Confirm files are in the correct platform directory (see table in README)
+- Restart the agent / reload the window (Cursor)
 - Check file extension is `.md`
-- Restart Claude Code
 
-### Hooks don't fire
-- Check `~/.claude/settings.json` has valid JSON (use `jq . ~/.claude/settings.json`)
-- Verify hook scripts are executable (`chmod +x ~/.claude/hooks/*.sh`)
-- Check hook matcher patterns match the settings template
-
-### Auto-format does nothing
-- The hook skips silently if `ruff` or `prettier` aren't installed
-- Install them: `pip install ruff` / `npm install -g prettier`
-- Verify: `command -v ruff` and `command -v npx`
+### Hooks do not fire (Claude Code)
+- Validate JSON: `jq . ~/.claude/settings.json`
+- Ensure scripts are executable: `chmod +x ~/.claude/hooks/*.sh`

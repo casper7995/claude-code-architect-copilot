@@ -1,100 +1,87 @@
-# Claude Code Starter Kit
+# AI Agent Solution Architect
 
-Battle-tested commands, skills, and hooks for Claude Code — extracted from daily use and generalized for any project.
+Cross-platform commands, skills, hooks, and templates for **Solution Architects** using AI coding agents — [Claude Code](https://claude.com/claude-code), [Cursor](https://cursor.com), and [Codex](https://developers.openai.com/codex).
 
-## What's Inside
+Battle-tested workflows extracted from daily enterprise delivery: architecture review, CI repair, merge conflict resolution, agent orchestration, and code quality passes.
+
+## Platform support
+
+| Asset | Claude Code | Cursor | Codex |
+|-------|-------------|--------|-------|
+| Commands / prompts | `~/.claude/commands/` | `~/.cursor/commands/` | Skills in `~/.codex/skills/` (see [INSTALL.md](INSTALL.md)) |
+| Skills | `~/.claude/skills/` | `~/.cursor/skills/` | `~/.codex/skills/` |
+| Hooks | `~/.claude/hooks/` + `settings.json` | Cursor hooks (optional) | Not supported |
+| Project memory | `CLAUDE.md` | `AGENTS.md` / rules | `AGENTS.md` |
+
+Most assets are plain Markdown and shell scripts. Copy the paths that match your agent; see [INSTALL.md](INSTALL.md) for per-platform steps.
+
+## What's inside
 
 ### Commands (8)
 
-Copy to `~/.claude/commands/` to make them available as `/command-name` in Claude Code.
-
-| Command | What It Does |
-|---------|-------------|
-| `/feature-dev` | Guided feature development: explore codebase → clarify requirements → design architecture → implement → review |
-| `/deslop` | Find and clean AI-generated code patterns (over-commenting, defensive slop, premature abstractions) |
-| `/fix-ci` | Read failing CI logs, diagnose the error, apply the minimal fix |
-| `/loop-on-ci` | Iterate fix → commit → push → wait → check until CI goes green (max 5 rounds) |
-| `/fix-merge-conflicts` | Understand both sides of conflicts, resolve intelligently, validate the build |
-| `/copilot-mode-start` | Enter collaborative mode with architecture review and decision checkpoints |
+| Command | What it does |
+|---------|--------------|
+| `/feature-dev` | Guided feature development: explore → clarify → design → implement → review |
+| `/deslop` | Clean AI-generated code patterns (over-commenting, defensive slop, premature abstractions) |
+| `/fix-ci` | Read failing CI logs, diagnose, apply minimal fix |
+| `/loop-on-ci` | Iterate fix → commit → push → check until CI is green (max 5 rounds) |
+| `/fix-merge-conflicts` | Resolve conflicts intelligently and validate the build |
+| `/copilot-mode-start` | Collaborative mode with architecture review and decision checkpoints |
 | `/copilot-mode-end` | Exit copilot mode, return to autonomous execution |
-| `/weekly-review` | Summarize your commits, PRs, and impact for standup or retro |
+| `/weekly-review` | Summarize commits, PRs, and impact for standup or retro |
 
 ### Skills (2)
 
-Copy to `~/.claude/skills/` to make them available for Claude Code to invoke automatically.
-
-| Skill | What It Does |
+| Skill | What it does |
 |-------|-------------|
 | `agent-team-orchestration` | Parallel sub-agent orchestration with quality gates and `/deslop` integration |
-| `claude-api-specialist` | Claude API/SDK/Agent SDK expert that fetches latest docs at runtime |
+| `claude-api-specialist` | Claude API / SDK / Agent SDK expert that fetches latest docs at runtime |
 
-### Hooks (4)
+### Hooks (4) — Claude Code
 
-Copy to `~/.claude/hooks/` and configure in `settings.json` (see template).
-
-| Hook | Trigger | What It Does |
-|------|---------|-------------|
-| `auto-format.sh` | After Edit/Write | Runs `ruff` on .py files, `prettier` on .ts/.tsx/.js/.jsx files |
-| `capture-session.sh` | Session start | Saves session ID to `/tmp` for easy session forking |
-| `pre-commit-check.sh` | Before git commit | Blocks commit if staged .py files import untracked modules + syntax check |
-| `post-plan-sync.sh` | After exiting plan mode | Prompts Claude to sync the plan to the project's `.claude/plans/` directory |
+| Hook | Trigger | What it does |
+|------|---------|--------------|
+| `auto-format.sh` | After Edit/Write | `ruff` on `.py`, `prettier` on `.ts`/`.tsx`/`.js`/`.jsx` |
+| `capture-session.sh` | Session start | Saves session ID for easy session forking |
+| `pre-commit-check.sh` | Before git commit | Blocks commit if staged `.py` imports untracked modules |
+| `post-plan-sync.sh` | After plan mode | Sync plan to project `.claude/plans/` |
 
 ### Templates
 
-| Template | What It Does |
+| Template | What it does |
 |----------|-------------|
-| `settings.example.json` | Sensible permission allow/deny lists + hook configuration |
-| `CLAUDE.md.template` | Project CLAUDE.md starting point with fill-in sections |
-| `gitignore.claude` | Lines to add to your `.gitignore` for Claude Code files |
+| `settings.example.json` | Permission allow/deny lists + hook configuration (Claude Code) |
+| `CLAUDE.md.template` | Project memory starting point for Claude Code |
+| `AGENTS.md.template` | Project memory starting point for Cursor / Codex |
+| `gitignore.claude` | Lines to add to `.gitignore` for agent-local files |
 
-## Quick Start
+## Quick start
 
 ```bash
-# 1. Clone
-git clone https://github.com/casper7995/claude-code-architect-copilot.git
-cd claude-code-architect-copilot
-
-# 2. Copy commands
-cp commands/*.md ~/.claude/commands/
-
-# 3. Copy skills
-cp -r skills/* ~/.claude/skills/
-
-# 4. Copy hooks
-cp hooks/*.sh ~/.claude/hooks/
-chmod +x ~/.claude/hooks/*.sh
-
-# 5. Configure hooks in settings.json
-# Either merge templates/settings.example.json into your ~/.claude/settings.json
-# or copy it as a starting point:
-# cp templates/settings.example.json ~/.claude/settings.json
+git clone https://github.com/casper7995/ai-agent-solution-architect.git
+cd ai-agent-solution-architect
 ```
 
-For detailed installation instructions, see [INSTALL.md](INSTALL.md).
+Then follow [INSTALL.md](INSTALL.md) for your agent (Claude Code, Cursor, or Codex).
 
 ## Requirements
 
-- [Claude Code](https://claude.com/claude-code) CLI
-- For auto-format hook: `ruff` (Python) and/or `prettier` (JS/TS) — hook skips gracefully if not installed
+- At least one of: Claude Code CLI, Cursor, or Codex CLI
 - For CI commands: `gh` CLI authenticated with GitHub
-- `jq` for hook JSON parsing
+- For hooks (Claude Code): `jq`; optional `ruff` and `prettier`
+- For auto-format hook: `ruff` (Python) and/or `prettier` (JS/TS) — skips gracefully if missing
 
-## Recommended Official Plugins
+## Recommended plugins (Claude Code)
 
-This kit works great alongside these official Claude Code plugins:
+This kit pairs well with official Claude Code plugins: **commit-commands**, **code-review**, **superpowers**, **claude-md-management**. See [docs/recommended-plugins.md](docs/recommended-plugins.md).
 
-- **commit-commands** — `/commit`, `/commit-push-pr`
-- **code-review** — `/code-review` for PR reviews
-- **superpowers** — brainstorming, TDD, debugging, plan workflows
-- **claude-md-management** — `/revise-claude-md`
-
-See [docs/recommended-plugins.md](docs/recommended-plugins.md) for the full list.
+For Cursor, see marketplace plugins and user skills under Settings → Rules, Skills, Subagents.
 
 ## Philosophy
 
-This isn't a framework or a plugin system. It's a curated set of files you copy into your `~/.claude/` directory. Fork it, modify it, delete what you don't need.
+Not a framework — a curated kit you copy into agent config directories. Fork it, adapt paths per platform, delete what you do not need.
 
-Every command, skill, and hook here was extracted from daily production use — nothing theoretical, nothing aspirational.
+Every command, skill, and hook here was extracted from production Solution Architect workflows.
 
 ## License
 

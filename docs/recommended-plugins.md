@@ -1,6 +1,8 @@
-# Recommended Official Plugins
+# Recommended Official Plugins (Claude Code)
 
-These official Claude Code plugins complement the starter kit. Install them via Claude Code's plugin system.
+These official Claude Code plugins complement the AI Agent Solution Architect kit. Install them via Claude Code's plugin system.
+
+For Cursor, browse the Cursor Marketplace. For Codex, use built-in and user skills under `~/.codex/skills/`.
 
 ## Highly Recommended
 
