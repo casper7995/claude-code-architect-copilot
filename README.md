@@ -75,7 +75,11 @@ Then follow [INSTALL.md](INSTALL.md) for your agent (Claude Code, Cursor, or Cod
 
 This kit pairs well with official Claude Code plugins: **commit-commands**, **code-review**, **superpowers**, **claude-md-management**. See [docs/recommended-plugins.md](docs/recommended-plugins.md).
 
-For Cursor, see marketplace plugins and user skills under Settings → Rules, Skills, Subagents.
+For Cursor, browse the [Marketplace](https://cursor.com/marketplace) and user skills under Settings → Rules, Skills, Subagents. Author profile: [cursor.com/@casper](https://cursor.com/@casper).
+
+## Connect
+
+[Casper Hsieh](https://casperhsieh.io) | [GitHub](https://github.com/casper7995) | [Cursor](https://cursor.com/@casper) | [LinkedIn](https://www.linkedin.com/in/casper-hsieh/)
 
 ## Philosophy
 
